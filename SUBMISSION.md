@@ -83,7 +83,7 @@ Library: `https://harborlight-2nu.pages.dev/`
 Repair Café: `https://repaircafe.pages.dev/`
 
 **Open source**
-`https://github.com/HOIGO2025/<repo>` (one repo, two folders).
+`https://github.com/HOIGO2025/harborlight-town` (one repo, two folders).
 
 ---
 
