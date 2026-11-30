@@ -1,0 +1,82 @@
+{
+  "brand": "Harborlight Repair Café Assistant",
+  "networks": [
+    {
+      "name": "repaircafe",
+      "front_man": "repaircafe_assistant",
+      "hocon": "./repaircafe.network.json",
+      "description": "Ask what the repair café fixes, what to bring, when sessions run, and record a demo repair booking.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Can you fix a kettle with a broken switch?",
+        "What should I bring for a zip repair?",
+        "When is the next session?",
+        "Do you charge for parts?",
+        "Book a bike tune-up for a member on the next session day.",
+        "Can you fix my item online or guarantee the repair?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://harborlight-2nu.pages.dev"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "repaircafe",
+    "front_man": "repaircafe_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#b45a2b"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "repaircafe",
+        "front_man": "repaircafe_assistant",
+        "aliases": [
+          "repaircafe",
+          "repaircafe_assistant"
+        ],
+        "url": "repaircafe"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_cafe_state",
+      "search_services",
+      "get_service",
+      "book_repair_slot"
+    ]
+  }
+}

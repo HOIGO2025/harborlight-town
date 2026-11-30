@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Harborlight Library of Things — a community lending library where residents borrow tools, kitchen kit and camping gear for a week. Browse the catalogue and an on-page assistant answers from this site's own data and records a demo reservation.">
+    <title>Harborlight Library of Things — Borrow the tools. Keep the skills.</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="assistant.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top">Harborlight <span>Library of Things</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#catalogue">Catalogue</a>
+        <a href="#borrow">Borrow</a>
+        <a href="#visit">Visit</a>
+        <a href="#assistant">Ask the library</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="eyebrow">12 Netmender's Row · Harborlight</p>
+        <h1 id="hero-title">Borrow the tools.<br>Keep the skills.</h1>
+        <p class="tagline">A community library of things. Lend a drill, a mixer or a tent for a week instead of buying one.</p>
+        <p class="hero-cta"><a class="button" href="#catalogue">Browse the catalogue</a> <a class="button ghost" href="#borrow">Reserve a demo</a></p>
+        <p class="demo-note">Interactive demo — the assistant runs in your browser with your own AI key; a reservation is recorded in this tab only and is not sent anywhere.</p>
+      </section>
+
+      <section id="about" aria-labelledby="about-heading">
+        <h2 id="about-heading">A library, not a shop</h2>
+        <p class="section-desc" id="library-about"></p>
+        <p class="footnote" id="library-location"></p>
+      </section>
+
+      <section id="catalogue" aria-labelledby="catalogue-heading">
+        <h2 id="catalogue-heading">The catalogue</h2>
+        <p class="section-desc">Browse by category, or ask the assistant for a word like “drill” or “camping”. Availability shown here is for this demo tab.</p>
+        <ul class="chips" id="categories"></ul>
+        <div class="tools-grid" id="tools"></div>
+      </section>
+
+      <section id="borrow" aria-labelledby="borrow-heading">
+        <h2 id="borrow-heading">Reserve a demo</h2>
+        <p class="section-desc">Pick an item, a member and a pickup day. This records a demo reservation in this browser tab; it sends nothing and takes no deposit.</p>
+        <form id="reserve-form" novalidate>
+          <label for="reserve-tool">Item</label>
+          <select id="reserve-tool" name="toolId" required></select>
+
+          <label for="reserve-name">Member name *</label>
+          <input id="reserve-name" name="memberName" autocomplete="name" maxlength="120" required>
+
+          <label for="reserve-email">Email (for the demo record) *</label>
+          <input id="reserve-email" name="email" type="email" autocomplete="email" maxlength="200" required>
+
+          <label for="reserve-date">Pickup day *</label>
+          <input id="reserve-date" name="pickupDate" type="date" required>
+          <small class="footnote">Within the next 14 days; closed Sunday and Monday.</small>
+
+          <button type="submit" class="button">Record demo reservation</button>
+          <p id="reserve-note" role="status"></p>
+          <p id="reserve-result" class="result" role="status" hidden></p>
+        </form>
+      </section>
+
+      <section id="visit" aria-labelledby="visit-heading">
+        <h2 id="visit-heading">Visit us</h2>
+        <div class="two-col">
+          <div>
+            <h3>Opening hours</h3>
+            <ul id="library-hours"></ul>
+          </div>
+          <div>
+            <h3>How borrowing works</h3>
+            <ul id="loan-rules"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Assistant mount: keep these ids; site.js and the runtime use them. -->
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask the library</h2>
+        <p>Ask what’s in the catalogue, whether something is free, or have the assistant record a demo reservation. Answers come from this page’s own data; you bring your own AI provider key and the library pays for nothing.</p>
+        <p class="assistant-note">Your messages and this page’s data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p class="slogan">Borrow the tools. Keep the skills.</p>
+      <p>Harborlight Library of Things · a fictional town, for an agentic-web demo.</p>
+    </footer>
+  </body>
+</html>

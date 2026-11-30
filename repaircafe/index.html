@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Harborlight Repair Café — a volunteer-run repair café where residents bring broken appliances, clothes, bikes and furniture. Browse the services and an on-page assistant answers from this site's own data and records a demo booking.">
+    <title>Harborlight Repair Café — Bring it broken. Leave with it working.</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="assistant.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top">Harborlight <span>Repair Café</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#book">Book</a>
+        <a href="#visit">Visit</a>
+        <a href="#assistant">Ask a fixer</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="eyebrow">The Old Net Loft · 3 Gull Lane · Harborlight</p>
+        <h1 id="hero-title">Bring it broken.<br>Leave with it working.</h1>
+        <p class="tagline">A volunteer-run repair café. Appliances, clothes, bikes and furniture — repaired with you, for free; parts at cost.</p>
+        <p class="hero-cta"><a class="button" href="#services">See what we fix</a> <a class="button ghost" href="#book">Book a demo</a></p>
+        <p class="demo-note">Interactive demo — the assistant runs in your browser with your own AI key; a booking is recorded in this tab only and is not sent anywhere.</p>
+      </section>
+
+      <section id="about" aria-labelledby="about-heading">
+        <h2 id="about-heading">Keep things in use</h2>
+        <p class="section-desc" id="cafe-about"></p>
+        <p class="footnote" id="cafe-location"></p>
+      </section>
+
+      <section id="services" aria-labelledby="services-heading">
+        <h2 id="services-heading">What our fixers help with</h2>
+        <p class="section-desc">Six repair benches run on session days. Bring the item and whatever the bench asks for.</p>
+        <div class="tools-grid" id="services"></div>
+      </section>
+
+      <section id="book" aria-labelledby="book-heading">
+        <h2 id="book-heading">Book a demo repair</h2>
+        <p class="section-desc">Pick a service, a session and an owner. This records a demo booking in this browser tab; it sends nothing and takes no payment.</p>
+        <form id="book-form" novalidate>
+          <label for="book-service">Service</label>
+          <select id="book-service" name="serviceId" required></select>
+
+          <label for="book-session">Session</label>
+          <select id="book-session" name="sessionDate" required></select>
+
+          <label for="book-name">Owner name *</label>
+          <input id="book-name" name="ownerName" autocomplete="name" maxlength="120" required>
+
+          <label for="book-email">Email (for the demo record) *</label>
+          <input id="book-email" name="email" type="email" autocomplete="email" maxlength="200" required>
+
+          <button type="submit" class="button">Record demo booking</button>
+          <p id="book-note" role="status"></p>
+          <p id="book-result" class="result" role="status" hidden></p>
+        </form>
+      </section>
+
+      <section id="visit" aria-labelledby="visit-heading">
+        <h2 id="visit-heading">Visit us</h2>
+        <div class="two-col">
+          <div>
+            <h3>Next sessions</h3>
+            <ul id="cafe-sessions"></ul>
+          </div>
+          <div>
+            <h3>How it works</h3>
+            <ul id="cafe-rules"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Assistant mount: keep these ids; site.js and the runtime use them. -->
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask a fixer</h2>
+        <p>Ask which bench can help, what to bring, or when the next session is, and have the assistant record a demo booking. Answers come from this page’s own data; you bring your own AI provider key.</p>
+        <p class="assistant-note">Your messages and this page’s data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p class="slogan">Bring it broken. Leave with it working.</p>
+      <p>Harborlight Repair Café · a fictional town, for an agentic-web demo.</p>
+    </footer>
+  </body>
+</html>

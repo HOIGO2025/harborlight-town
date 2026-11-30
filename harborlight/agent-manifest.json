@@ -1,0 +1,82 @@
+{
+  "brand": "Harborlight Library Assistant",
+  "networks": [
+    {
+      "name": "harborlight",
+      "front_man": "harborlight_assistant",
+      "hocon": "./harborlight.network.json",
+      "description": "Ask what the library lends, check whether an item is free, learn the membership and loan rules, and record a demo reservation.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "What kind of drill can I borrow?",
+        "Is the stand mixer free this week?",
+        "What are your opening hours and how long can I keep an item?",
+        "What is the deposit on the pressure washer?",
+        "Reserve the four-person tent for a member picking it up on Saturday.",
+        "Can you extend my loan or take my deposit online?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://repaircafe.pages.dev"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "harborlight",
+    "front_man": "harborlight_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1f6f78"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "harborlight",
+        "front_man": "harborlight_assistant",
+        "aliases": [
+          "harborlight",
+          "harborlight_assistant"
+        ],
+        "url": "harborlight"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_library_state",
+      "search_tools",
+      "get_tool",
+      "reserve_tool"
+    ]
+  }
+}

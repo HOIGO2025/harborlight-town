@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "repaircafe",
+      "front_man": "repaircafe_assistant",
+      "aliases": [
+        "repaircafe",
+        "repaircafe_assistant"
+      ],
+      "url": "repaircafe"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
