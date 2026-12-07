@@ -223,24 +223,24 @@ export class App {
   }
 
   static renderServices() {
-    const list = document.querySelector("#services");
+    const list = document.querySelector("#service-list");
     if (!list) {
       return;
     }
     list.textContent = "";
     for (const s of SERVICES) {
       const card = document.createElement("article");
-      card.className = "service";
+      card.className = "tool";
       card.id = `service-${s.id}`;
       const h3 = document.createElement("h3");
       h3.textContent = s.name;
       const cat = document.createElement("p");
-      cat.className = "service-cat";
+      cat.className = "tool-cat";
       cat.textContent = s.category;
       const desc = document.createElement("p");
       desc.textContent = s.description;
       const bring = document.createElement("p");
-      bring.className = "service-meta";
+      bring.className = "tool-meta";
       bring.textContent = `Bring: ${s.bring} · Bench: ${s.fixer}`;
       card.append(h3, cat, desc, bring);
       list.append(card);
